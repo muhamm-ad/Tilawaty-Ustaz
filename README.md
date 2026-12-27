@@ -1,3 +1,16 @@
+# Tilawaty-Ustaz
+
+On-device Quran recitation engine for the [Tilawaty](https://www.tilawaty.app) app. Based on [Tilawa](https://github.com/yazinsai/tilawa) by [yazinsai](https://github.com/yazinsai), under the [MIT license](LICENSE).
+
+- **Independent fork.** It isn't affiliated with or endorsed by the author of Tilawa. For a problem with Tilawaty, use its [support page](https://www.tilawaty.app/en/support), not the upstream repository.
+- **The engine is unmodified so far.** To use it in your own app, take the original [`@tilawa/core`](https://www.npmjs.com/package/@tilawa/core).
+- **Model files for Tilawaty** are in this repository's [releases](https://github.com/muhamm-ad/Tilawaty-Ustaz/releases). How they are published, and what the fork changes: [docs/tilawaty-ustaz.md](docs/tilawaty-ustaz.md).
+- **Credits:** Quran text from the [Tanzil Project](https://tanzil.net) (CC BY 3.0). Full notices in [NOTICE.md](NOTICE.md).
+
+The rest of this page is Tilawa's own README.
+
+---
+
 # Tilawa
 
 > [!IMPORTANT]

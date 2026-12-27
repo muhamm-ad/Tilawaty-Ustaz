@@ -1,0 +1,48 @@
+name: Release models
+
+# Publishes the model files the SDK on this branch expects as a release of this fork (docs/tilawaty-ustaz.md).
+# Only runs by hand: Actions > Release models > Run workflow. Leave "Check only" on for a first try.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "New tag, e.g. tilawaty-ustaz-v7 (never reuse one)"
+        required: true
+        type: string
+      dry_run:
+        description: "Check only: download and verify, publish nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-models
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # creates the release and its tag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/tilawa-core/package-lock.json
+      - name: Build the SDK
+        working-directory: packages/tilawa-core
+        run: npm ci && npm run build
+      - run: node --test tools/test_release_models.mjs
+      - name: Check and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=("$TAG")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node tools/release_models.mjs "${args[@]}"
